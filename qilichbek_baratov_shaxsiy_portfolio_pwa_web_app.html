@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090E" id="meta-theme-color" />
+  <meta name="description" content="Qilichbek Baratov — Full-Stack Dasturchi va Tizim Arxitektori. Rasmiy portfolio va o‘rnatiluvchi PWA web-ilova." />
+  <title>Qilichbek Baratov — Full-Stack Dasturchi & Tizim Arxitektori</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide UI Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP 3.12.5 & ScrollTrigger (Real Industry Animation Engine) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       SENIOR DESIGN TOKENS & 3 SWITCHABLE COLOR THEMES
+       ========================================================================= */
+    :root,
+    [data-theme="obsidian"] {
+      --bg-base: #07090E;
+      --bg-surface: #0E121B;
+      --bg-surface-2: #141926;
+      --bg-glass: rgba(14, 18, 27, 0.76);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 107, 43, 0.38);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-1: #FF6B2B;
+      --accent-2: #F59E0B;
+      --highlight: #38BDF8;
+      --spotlight: rgba(255, 107, 43, 0.14);
+      --shadow-glow: 0 16px 40px -12px rgba(255, 107, 43, 0.42);
+      --grid-line: rgba(255, 255, 255, 0.03);
+    }
+
+    [data-theme="emerald"] {
+      --bg-base: #050B10;
+      --bg-surface: #0A151E;
+      --bg-surface-2: #10212E;
+      --bg-glass: rgba(10, 21, 30, 0.78);
+      --border-subtle: rgba(226, 252, 247, 0.09);
+      --border-strong: rgba(16, 185, 129, 0.42);
+      --text-primary: #F0FDF9;
+      --text-secondary: #94B4C1;
+      --text-muted: #5F7E8D;
+      --accent-1: #10B981;
+      --accent-2: #06B6D4;
+      --highlight: #38BDF8;
+      --spotlight: rgba(16, 185, 129, 0.16);
+      --shadow-glow: 0 16px 40px -12px rgba(16, 185, 129, 0.4);
+      --grid-line: rgba(56, 189, 248, 0.035);
+    }
+
+    [data-theme="minimal"] {
+      --bg-base: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F1F5F9;
+      --bg-glass: rgba(255, 255, 255, 0.84);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(234, 88, 12, 0.35);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-1: #EA580C;
+      --accent-2: #D97706;
+      --highlight: #0284C7;
+      --spotlight: rgba(234, 88, 12, 0.09);
+      --shadow-glow: 0 16px 36px -12px rgba(234, 88, 12, 0.32);
+      --grid-line: rgba(15, 23, 42, 0.035);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .glass-panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .accent-gradient {
+      background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+    }
+
+    .text-accent-gradient {
+      background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glow-btn {
+      background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .glow-btn:hover { opacity: 0.95; }
+    .glow-btn:active { transform: scale(0.97); }
+
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Masked Headline Reveal Wrapper */
+    .mask-line {
+      overflow: hidden;
+      display: block;
+    }
+    .mask-line > span {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* Bento Spotlight Cards */
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card:hover { border-color: var(--border-strong); }
+
+    /* Infinite Real Devicon Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* 3D Architecture Showcase Tilt */
+    .arch-stage {
+      transform-style: preserve-3d;
+      perspective: 1200px;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Form Inputs */
+    .theme-input {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(255, 107, 43, 0.16);
+    }
+  </style>
+</head>
+<body data-theme="obsidian" class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP READING PROGRESS BAR ==================== -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 accent-gradient"></div>
+  </div>
+
+  <!-- ==================== MAINTENANCE MODE OVERLAY ==================== -->
+  <div id="maintenance-screen" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-6" style="background: var(--bg-base);">
+    <div class="max-w-lg w-full text-center space-y-6 glass-panel rounded-[2rem] p-8 sm:p-10 shadow-2xl">
+      <div class="w-16 h-16 rounded-2xl accent-gradient text-white flex items-center justify-center mx-auto" style="box-shadow: var(--shadow-glow);">
+        <i data-lucide="wrench" class="w-8 h-8"></i>
+      </div>
+      <div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider border" style="border-color: var(--border-strong); color: var(--accent-2);">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-1);"></span>
+          Texnik ishlar rejimi
+        </span>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold mt-4">Sayt yangilanmoqda</h1>
+        <p id="maintenance-msg-view" class="text-sec text-sm sm:text-base mt-2 leading-relaxed">
+          Hozirda tizimda texnik yangilanish ishlari olib borilmoqda. Tez orada qaytamiz!
+        </p>
+      </div>
+      <button onclick="openAdminGate()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl surface-card text-xs font-bold hover:border-[var(--accent-1)] transition">
+        <i data-lucide="lock" class="w-3.5 h-3.5" style="color: var(--accent-1);"></i>
+        <span>Admin kirish</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING GLASS NAVIGATION ==================== -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-7xl mx-auto glass-panel rounded-2xl sm:rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow-2xl pointer-events-auto">
+      <!-- Brand Monogram -->
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl accent-gradient text-white flex items-center justify-center font-display font-bold text-sm" style="box-shadow: var(--shadow-glow);">
+          QB
+        </div>
+        <div class="hidden sm:block">
+          <div id="nav-brand-name" class="font-display font-bold text-sm leading-none">Qilichbek Baratov</div>
+          <div class="font-mono text-[10px] text-mut mt-0.5">SYSTEM ARCHITECT</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="#bento" data-nav="bento" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-sec hover:text-[var(--text-primary)] transition">Haqimda</a>
+        <a href="#projects" data-nav="projects" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-sec hover:text-[var(--text-primary)] transition">Loyihalar</a>
+        <a href="#marquee" data-nav="marquee" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-sec hover:text-[var(--text-primary)] transition">Texnologiyalar</a>
+        <a href="#workflow" data-nav="workflow" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-sec hover:text-[var(--text-primary)] transition">Jarayon</a>
+        <a href="#services" data-nav="services" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-sec hover:text-[var(--text-primary)] transition">Xizmatlar</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-sec hover:text-[var(--text-primary)] transition">Aloqa</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="handlePwaInstallClick()" class="magnetic-btn glow-btn px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Ilovani o‘rnatish</span>
+          <span class="sm:hidden">PWA</span>
+        </button>
+        <button onclick="openAdminGate()" class="surface-card px-3 py-2 rounded-xl sm:rounded-full text-xs font-bold inline-flex items-center gap-1.5 hover:border-[var(--accent-1)] transition" title="Admin Dashboard (Ctrl+Shift+A)">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5" style="color: var(--accent-2);"></i>
+          <span class="hidden md:inline">Admin</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden surface-card w-9 h-9 rounded-xl flex items-center justify-center" aria-label="Menyu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-2xl p-3 pointer-events-auto shadow-2xl">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="#bento" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl surface-card text-xs font-bold">Haqimda</a>
+        <a href="#projects" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl surface-card text-xs font-bold">Loyihalar</a>
+        <a href="#marquee" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl surface-card text-xs font-bold">Texnologiyalar</a>
+        <a href="#workflow" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl surface-card text-xs font-bold">Jarayon</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl surface-card text-xs font-bold">Xizmatlar</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl surface-card text-xs font-bold">Aloqa</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1">
+
+    <!-- ============================================================ -->
+    <!-- 1. HERO SECTION (KINETIC ARCHITECTURE SHOWCASE — NO VIDEO)   -->
+    <!-- ============================================================ -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+      <!-- Subtle Ambient Radial Glows -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full blur-[130px] opacity-20" style="background: var(--accent-1);"></div>
+      <div class="pointer-events-none absolute bottom-0 right-0 w-[440px] h-[440px] rounded-full blur-[130px] opacity-15" style="background: var(--highlight);"></div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Column: Masked Headline, Senior Bio, CTAs & Trust Metrics -->
+        <div class="lg:col-span-6 space-y-6">
+          <div id="hero-avail-pill" class="hero-stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel text-xs font-mono font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="hero-avail-text">Yangi loyihalar uchun ochiq • Toshkent</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.08]">
+            <span class="mask-line"><span id="hero-title-1" class="hero-line">Murakkab G‘oyalarni</span></span>
+            <span class="mask-line"><span id="hero-title-2" class="hero-line text-accent-gradient">Ishonchli Tizimlarga</span></span>
+            <span class="mask-line"><span id="hero-title-3" class="hero-line">Aylantiraman.</span></span>
+          </h1>
+
+          <p id="hero-subtitle" class="hero-stagger text-sec text-base sm:text-lg max-w-xl leading-relaxed">
+            Men <strong class="text-[var(--text-primary)]">Qilichbek Baratov</strong> — Full-Stack dasturchi, Web/Mobil ilovalar, LMS platformalar va Telegram ekotizimlari arxitektori. Biznesingiz uchun yuqori tezlikdagi, xavfsiz va masshtablanuvchi raqamli mahsulotlar yarataman.
+          </p>
+
+          <!-- Primary & Secondary Magnetic CTAs -->
+          <div class="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#projects" class="magnetic-btn glow-btn px-6 py-3.5 rounded-2xl font-bold text-sm inline-flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>Loyihalarni ko‘rish</span>
+            </a>
+            <a href="#contact" class="magnetic-btn glass-panel px-6 py-3.5 rounded-2xl font-bold text-sm inline-flex items-center gap-2 hover:border-[var(--accent-1)] transition">
+              <i data-lucide="send" class="w-4 h-4" style="color: var(--accent-2);"></i>
+              <span>Hamkorlik boshlash</span>
+            </a>
+          </div>
+
+          <!-- Compact Trust Metrics -->
+          <div id="hero-metrics" class="hero-stagger grid grid-cols-3 gap-4 pt-5 border-t" style="border-color: var(--border-subtle);">
+            <div>
+              <div class="font-display text-xl sm:text-2xl font-bold text-accent-gradient">15+</div>
+              <div class="font-mono text-[11px] text-sec mt-0.5">Real Loyiha</div>
+            </div>
+            <div>
+              <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--highlight);">99.9%</div>
+              <div class="font-mono text-[11px] text-sec mt-0.5">Uptime</div>
+            </div>
+            <div>
+              <div class="font-display text-xl sm:text-2xl font-bold">Full-Stack</div>
+              <div class="font-mono text-[11px] text-sec mt-0.5">&amp; Mobile</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Layered 3D-Tilt Senior Architecture Showcase -->
+        <div class="lg:col-span-6 hero-stagger">
+          <div id="arch-showcase" class="arch-stage relative rounded-[2rem] p-3 sm:p-4 glass-panel shadow-2xl" style="border-color: var(--border-strong);">
+            <!-- High-Res Dark Developer Workstation Photo (Unsplash) -->
+            <div class="relative h-[360px] sm:h-[430px] rounded-[1.5rem] overflow-hidden bg-[#0A0E17]">
+              <img
+                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=85"
+                alt="Senior Developer Workstation"
+                onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85'"
+                class="parallax-img w-full h-full object-cover opacity-75"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#07090E] via-[#07090E]/35 to-[#07090E]/20"></div>
+
+              <!-- Floating Card 1: Top-Left Live System Status -->
+              <div class="float-badge absolute top-4 left-4 glass-panel rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-xl">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <div>
+                  <div class="font-mono text-[10px] text-sec uppercase tracking-wider">System Status</div>
+                  <div class="font-mono text-xs font-bold text-white">API &amp; Cloud Ready • <span class="text-emerald-400">14ms</span></div>
+                </div>
+              </div>
+
+              <!-- Floating Card 2: Top-Right Real Devicon Dock -->
+              <div class="float-badge-alt absolute top-4 right-4 hidden sm:flex items-center gap-2 glass-panel rounded-2xl px-3 py-2 shadow-xl">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" class="w-5 h-5" />
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" class="w-5 h-5" />
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" class="w-5 h-5" />
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="w-5 h-5" />
+              </div>
+
+              <!-- Floating Card 3: Bottom-Left Interactive stack.ts Code Snippet -->
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:w-[340px] glass-panel rounded-2xl p-4 shadow-2xl border border-white/10">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-2.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <span class="font-mono text-[10px] text-slate-400">stack.ts</span>
+                </div>
+                <pre class="font-mono text-[11px] leading-relaxed text-slate-200 overflow-x-auto"><code><span class="text-sky-400">export const</span> <span class="text-amber-300">architecture</span> = {
+  mobile: [<span class="text-emerald-400">'React Native'</span>, <span class="text-emerald-400">'PWA'</span>],
+  backend: [<span class="text-emerald-400">'Node.js'</span>, <span class="text-emerald-400">'PHP/MySQL'</span>],
+  data: [<span class="text-emerald-400">'PostgreSQL'</span>, <span class="text-emerald-400">'Prisma'</span>],
+  bots: <span class="text-emerald-400">'Python + Telegram API'</span>
+};</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. REAL DEVICON TECH STACK MARQUEE                           -->
+    <!-- ============================================================ -->
+    <section id="marquee" class="py-7 border-y marquee-wrap overflow-hidden" style="border-color: var(--border-subtle); background: var(--bg-surface);">
+      <div id="tech-marquee-track" class="marquee-track gap-4"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. BENTO GRID ("AFZALLIKLAR VA ARXITEKTURA")                 -->
+    <!-- ============================================================ -->
+    <section id="bento" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-12">
+      <div class="gsap-reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em]" style="color: var(--accent-2);">// 01. Arxitektura &amp; Tajriba</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Afzalliklar va Arxitektura</h2>
+        </div>
+        <p class="text-sec text-sm sm:text-base max-w-md">Har bir tizim toza kod, yuqori unumdorlik, xavfsizlik va zamonaviy interfeys standartlari asosida quriladi.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5">
+        <!-- Bento 1: Full-Stack Architecture (7 cols) -->
+        <div class="gsap-stagger bento-card md:col-span-6 lg:col-span-7 rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-2xl accent-gradient text-white flex items-center justify-center" style="box-shadow: var(--shadow-glow);">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold">Full-Stack Tizim Arxitekturasi</h3>
+            <p id="bento-bio-text" class="text-sec text-sm sm:text-base leading-relaxed">
+              Frontend, Backend API, ma'lumotlar bazasi va bulutli infratuzilmani yagona mustahkam ekotizimga birlashtiraman. Real bizneslar uchun QR-tizimlar, LMS platformalar va SaaS mahsulotlarni noldan ishlab chiqaman.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t" style="border-color: var(--border-subtle);">
+            <span class="px-3 py-1.5 rounded-xl font-mono text-xs" style="background: var(--bg-surface-2); color: var(--highlight);">Clean Architecture</span>
+            <span class="px-3 py-1.5 rounded-xl font-mono text-xs" style="background: var(--bg-surface-2); color: var(--accent-2);">REST &amp; Webhooks</span>
+            <span class="px-3 py-1.5 rounded-xl font-mono text-xs" style="background: var(--bg-surface-2);">CI/CD &amp; Cloud</span>
+          </div>
+        </div>
+
+        <!-- Bento 2: Speed & Security (5 cols) -->
+        <div class="gsap-stagger bento-card md:col-span-6 lg:col-span-5 rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background: var(--bg-surface-2); color: var(--highlight);">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold">Yuqori Tezlik &amp; Xavfsizlik</h3>
+            <p class="text-sec text-sm leading-relaxed">
+              SHA-256 autentifikatsiya, optimallashtirilgan SQL so‘rovlar, keshlash va 99.9% barqaror ishlash kafolati.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t" style="border-color: var(--border-subtle);">
+            <div class="p-3 rounded-2xl" style="background: var(--bg-surface-2);">
+              <div class="font-mono text-lg font-bold text-emerald-400">98/100</div>
+              <div class="text-[11px] text-sec">Lighthouse Score</div>
+            </div>
+            <div class="p-3 rounded-2xl" style="background: var(--bg-surface-2);">
+              <div class="font-mono text-lg font-bold" style="color: var(--accent-2);">&lt; 50ms</div>
+              <div class="text-[11px] text-sec">API Latency</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 3: Mobile & PWA (4 cols) -->
+        <div class="gsap-stagger bento-card md:col-span-3 lg:col-span-4 rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--bg-surface-2); color: var(--accent-1);">
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold">Mobil va PWA Ilovalar</h3>
+            <p class="text-sec text-sm leading-relaxed">
+              React Native (Android &amp; iOS) hamda brauzerdan to‘g‘ridan-to‘g‘ri o‘rnatiluvchi oflayn-tayyor PWA ilovalar.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono" style="color: var(--accent-2);">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Cross-Platform Ready</span>
+          </div>
+        </div>
+
+        <!-- Bento 4: Telegram Bots & Automation (4 cols) -->
+        <div class="gsap-stagger bento-card md:col-span-3 lg:col-span-4 rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--bg-surface-2); color: var(--highlight);">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold">Telegram Bot &amp; Avtomatika</h3>
+            <p class="text-sec text-sm leading-relaxed">
+              24/7 bulutli Telegram botlar, Webhook integratsiyalari, avtomatik eslatmalar va onlayn to‘lov tizimlari.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono" style="color: var(--highlight);">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            <span>24/7 Cloud Automation</span>
+          </div>
+        </div>
+
+        <!-- Bento 5: Real Interactive Skill Progress Bars with Devicon Logos (4 cols) -->
+        <div class="gsap-stagger bento-card md:col-span-6 lg:col-span-4 rounded-[2rem] p-6 sm:p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-bold">Asosiy Ko‘nikmalar</h3>
+            <span class="font-mono text-[11px] text-sec">DEVICON</span>
+          </div>
+          <div id="bento-skills-bars" class="space-y-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. FEATURED PROJECTS ("TANLANGAN LOYIHALAR")                 -->
+    <!-- ============================================================ -->
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-10">
+      <div class="gsap-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em]" style="color: var(--accent-2);">// 02. Portfolio</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Tanlangan Loyihalar</h2>
+        </div>
+        <div id="project-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 5. KINETIC SCROLL-LINKED PROCESS ("ISHLASH JARAYONI")        -->
+    <!-- ============================================================ -->
+    <section id="workflow" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-14">
+      <div class="gsap-reveal text-center max-w-2xl mx-auto space-y-3">
+        <span class="font-mono text-xs uppercase tracking-[0.2em]" style="color: var(--accent-2);">// 03. Metodologiya</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold">Ishlash Jarayoni</h2>
+        <p class="text-sec text-sm sm:text-base">Har bir loyiha aniq muhandislik bosqichlari orqali sifatli natijaga yetkaziladi.</p>
+      </div>
+
+      <div id="workflow-timeline" class="relative max-w-4xl mx-auto">
+        <!-- Vertical Scroll-Linked Glowing Line -->
+        <div class="absolute left-6 sm:left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2" style="background: var(--border-subtle);">
+          <div id="workflow-line-fill" class="w-full h-0 accent-gradient"></div>
+        </div>
+
+        <div class="space-y-12">
+          <!-- Step 1 -->
+          <div class="gsap-reveal relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center pl-14 sm:pl-0">
+            <div class="sm:text-right sm:pr-10 space-y-2">
+              <span class="font-mono text-xs font-bold" style="color: var(--accent-2);">01. TAHLIL</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold">Tahlil va Arxitektura</h3>
+              <p class="text-sec text-sm leading-relaxed">Biznes talablarini o‘rganish, texnik topshiriq, ma'lumotlar bazasi sxemasi va API arxitekturasini loyihalash.</p>
+            </div>
+            <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-11 h-11 rounded-2xl accent-gradient text-white flex items-center justify-center shadow-lg">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div class="hidden sm:block"></div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="gsap-reveal relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center pl-14 sm:pl-0">
+            <div class="hidden sm:block"></div>
+            <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-11 h-11 rounded-2xl accent-gradient text-white flex items-center justify-center shadow-lg">
+              <i data-lucide="pen-tool" class="w-5 h-5"></i>
+            </div>
+            <div class="sm:pl-10 space-y-2">
+              <span class="font-mono text-xs font-bold" style="color: var(--accent-2);">02. DIZAYN</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold">UI/UX va Motion Dizayn</h3>
+              <p class="text-sec text-sm leading-relaxed">Foydalanuvchi tajribasi (UX), dizayn tizimi, responsiv maketlar va silliq mikro-animatsiyalarni yaratish.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="gsap-reveal relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center pl-14 sm:pl-0">
+            <div class="sm:text-right sm:pr-10 space-y-2">
+              <span class="font-mono text-xs font-bold" style="color: var(--accent-2);">03. DASTURLASH</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold">Full-Stack Ishlab Chiqish</h3>
+              <p class="text-sec text-sm leading-relaxed">Toza, kengaytiriluvchi Frontend, Backend, Mobil ilova va Telegram bot kodlarini yozish hamda testlash.</p>
+            </div>
+            <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-11 h-11 rounded-2xl accent-gradient text-white flex items-center justify-center shadow-lg">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <div class="hidden sm:block"></div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="gsap-reveal relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center pl-14 sm:pl-0">
+            <div class="hidden sm:block"></div>
+            <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-11 h-11 rounded-2xl accent-gradient text-white flex items-center justify-center shadow-lg">
+              <i data-lucide="rocket" class="w-5 h-5"></i>
+            </div>
+            <div class="sm:pl-10 space-y-2">
+              <span class="font-mono text-xs font-bold" style="color: var(--accent-2);">04. DEPLOY</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold">Deploy, PWA va Qo‘llab-quvvatlash</h3>
+              <p class="text-sec text-sm leading-relaxed">Bulutli serverga joylash, PWA o‘rnatish, xavfsizlik monitoringi va doimiy texnik qo‘llab-quvvatlash.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. OFFICIAL SERVICES ("RASMIY XIZMATLAR")                    -->
+    <!-- ============================================================ -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-10">
+      <div class="gsap-reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.2em]" style="color: var(--accent-2);">// 04. Xizmatlar</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Rasmiy Xizmatlar</h2>
+      </div>
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 7. OFFICIAL CONTACT ("LOYIHA BOSHLASH")                      -->
+    <!-- ============================================================ -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-10">
+      <div class="gsap-reveal">
+        <span class="font-mono text-xs uppercase tracking-[0.2em]" style="color: var(--accent-2);">// 05. Aloqa</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2">Loyiha Boshlash</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Direct Contact Cards -->
+        <div class="gsap-reveal lg:col-span-5 bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-3">
+            <h3 class="font-display text-2xl font-bold">Rasmiy hamkorlik uchun bog‘laning</h3>
+            <p class="text-sec text-sm leading-relaxed">Web-platforma, mobil ilova, LMS yoki Telegram bot bo‘yicha loyihangiz bormi? Xabar qoldiring — 24 soat ichida javob beraman.</p>
+          </div>
+          <div id="contact-links-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Inquiry Form -->
+        <div class="gsap-reveal lg:col-span-7 bento-card rounded-[2rem] p-6 sm:p-8">
+          <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-xs text-sec uppercase mb-1.5">Ismingiz</label>
+                <input id="c-name" required type="text" placeholder="Masalan: Jasur Karimov" class="theme-input w-full px-4 py-3 rounded-2xl text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-sec uppercase mb-1.5">Telefon yoki Telegram</label>
+                <input id="c-contact" required type="text" placeholder="+998 90 123 45 67 / @username" class="theme-input w-full px-4 py-3 rounded-2xl text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-sec uppercase mb-1.5">Xizmat turi</label>
+              <select id="c-service" class="theme-input w-full px-4 py-3 rounded-2xl text-sm"></select>
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-sec uppercase mb-1.5">Loyiha haqida</label>
+              <textarea id="c-message" required rows="4" placeholder="Loyihangiz maqsadi, funksiyalari va muddati haqida qisqacha yozing..." class="theme-input w-full px-4 py-3 rounded-2xl text-sm"></textarea>
+            </div>
+            <button type="submit" class="magnetic-btn glow-btn w-full py-4 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>So‘rovni yuborish</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t py-8 px-4 mt-10" style="border-color: var(--border-subtle); background: var(--bg-surface);">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sec">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full accent-gradient"></span>
+        <span>© 2026 <strong id="footer-name" class="text-[var(--text-primary)]">Qilichbek Baratov</strong>. Barcha huquqlar himoyalangan.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button onclick="handlePwaInstallClick()" class="hover:text-[var(--accent-2)] transition font-semibold inline-flex items-center gap-1.5">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> PWA Ilova
+        </button>
+        <button onclick="openAdminGate()" class="hover:text-[var(--accent-2)] transition font-semibold inline-flex items-center gap-1.5">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Admin
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div id="project-modal" class="hidden fixed inset-0 z-[65] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeProjectModal()">
+    <div class="surface-card rounded-[2rem] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative h-60 sm:h-72 bg-black overflow-hidden">
+        <img id="pm-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#07090E] via-transparent to-black/30"></div>
+        <button onclick="closeProjectModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div class="absolute bottom-4 left-6 right-6 text-white">
+          <span id="pm-cat" class="font-mono text-xs uppercase tracking-wider text-amber-300"></span>
+          <h3 id="pm-title" class="font-display text-2xl sm:text-3xl font-bold mt-1"></h3>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <p id="pm-desc" class="text-sec text-sm sm:text-base leading-relaxed"></p>
+        <div>
+          <div class="font-mono text-xs text-mut uppercase mb-2.5">Texnologiyalar &amp; Arxitektura</div>
+          <div id="pm-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-4 border-t" style="border-color: var(--border-subtle);">
+          <a id="pm-live" href="#" target="_blank" class="glow-btn flex-1 sm:flex-none px-6 py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2">
+            <i data-lucide="external-link" class="w-4 h-4"></i> Jonli Demo
+          </a>
+          <a id="pm-github" href="#" target="_blank" class="surface-card flex-1 sm:flex-none px-6 py-3 rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2 hover:border-[var(--accent-1)] transition">
+            <i data-lucide="github" class="w-4 h-4"></i> GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PWA INSTALL MODAL ==================== -->
+  <div id="pwa-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closePwaModal()">
+    <div class="surface-card rounded-[2rem] max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl accent-gradient text-white flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg">Ilovani o‘rnatish (PWA)</h3>
+            <p class="text-xs text-sec">Qurilmangizga mustaqil ilova sifatida qo‘shing</p>
+          </div>
+        </div>
+        <button onclick="closePwaModal()" class="w-8 h-8 rounded-xl surface-card flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-sec">
+        <div class="p-3.5 rounded-2xl" style="background: var(--bg-surface-2);">
+          <div class="font-bold text-[var(--text-primary)] mb-0.5">Android (Chrome)</div>
+          Yuqori o‘ng burchakdagi <strong>⋮</strong> menyusini bosing → <strong>"Ilovani o‘rnatish"</strong>.
+        </div>
+        <div class="p-3.5 rounded-2xl" style="background: var(--bg-surface-2);">
+          <div class="font-bold text-[var(--text-primary)] mb-0.5">iPhone / iOS (Safari)</div>
+          Pastki <strong>Ulashish (Share)</strong> tugmasini bosing → <strong>"Add to Home Screen"</strong>.
+        </div>
+        <div class="p-3.5 rounded-2xl" style="background: var(--bg-surface-2);">
+          <div class="font-bold text-[var(--text-primary)] mb-0.5">Kompyuter (Chrome / Edge)</div>
+          Manzil satri o‘ng tomonidagi <strong>O‘rnatish (Install)</strong> ikonkasini bosing.
+        </div>
+      </div>
+      <button onclick="closePwaModal()" class="glow-btn w-full py-3 rounded-2xl font-bold text-sm">Tushunarli</button>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN SECURITY LOCK MODAL ==================== -->
+  <div id="admin-gate-modal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-lg flex items-center justify-center p-4" onclick="if(event.target===this) closeAdminGate()">
+    <div class="surface-card rounded-[2rem] max-w-sm w-full p-6 sm:p-7 shadow-2xl space-y-5" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl accent-gradient text-white flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg leading-tight">Admin Nazorat</h3>
+            <p class="font-mono text-[11px] text-sec">SHA-256 Himoyalangan Kirish</p>
+          </div>
+        </div>
+        <button onclick="closeAdminGate()" class="w-8 h-8 rounded-xl surface-card flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block font-mono text-xs text-sec uppercase mb-1.5">Admin PIN / Parol</label>
+          <input id="admin-pin-input" type="password" required placeholder="••••" class="theme-input w-full px-4 py-3.5 rounded-2xl text-center font-mono text-lg font-bold tracking-widest" />
+        </div>
+        <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold text-center"></div>
+        <div class="p-3 rounded-xl font-mono text-xs flex items-center justify-between" style="background: var(--bg-surface-2);">
+          <span class="text-sec">Standart PIN:</span>
+          <strong style="color: var(--accent-2);">2026</strong>
+        </div>
+        <button type="submit" class="glow-btn w-full py-3.5 rounded-2xl font-bold text-sm inline-flex items-center justify-center gap-2">
+          <i data-lucide="unlock" class="w-4 h-4"></i> Kirish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PROTECTED FULL-CONTROL ADMIN DASHBOARD ==================== -->
+  <div id="admin-dashboard" class="hidden fixed inset-0 z-[70] flex flex-col lg:flex-row overflow-hidden" style="background: var(--bg-base);">
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-64 surface-card flex flex-col shrink-0 border-b lg:border-b-0 lg:border-r" style="border-color: var(--border-subtle);">
+      <div class="p-4 sm:p-5 flex items-center justify-between border-b" style="border-color: var(--border-subtle);">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl accent-gradient text-white flex items-center justify-center font-display font-bold text-sm">QB</div>
+          <div>
+            <div class="font-display font-bold text-sm leading-none">Admin Panel</div>
+            <div class="font-mono text-[10px] text-mut mt-0.5">FULL CONTROL</div>
+          </div>
+        </div>
+        <button onclick="exitAdminToSite()" class="lg:hidden px-3 py-1.5 rounded-xl surface-card text-xs font-bold">Saytga</button>
+      </div>
+
+      <nav class="flex lg:flex-col gap-1 p-2.5 overflow-x-auto lg:overflow-y-auto no-scrollbar flex-1">
+        <button onclick="switchAdminTab('overview')" data-tab="overview" class="admin-tab whitespace-nowrap flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Umumiy ko‘rinish</span>
+        </button>
+        <button onclick="switchAdminTab('profile')" data-tab="profile" class="admin-tab whitespace-nowrap flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          <i data-lucide="user-cog" class="w-4 h-4"></i><span>Profil &amp; Hero</span>
+        </button>
+        <button onclick="switchAdminTab('projects')" data-tab="projects" class="admin-tab whitespace-nowrap flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          <i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Loyihalar</span>
+        </button>
+        <button onclick="switchAdminTab('services_skills')" data-tab="services_skills" class="admin-tab whitespace-nowrap flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          <i data-lucide="sliders" class="w-4 h-4"></i><span>Xizmat &amp; Ko‘nikma</span>
+        </button>
+        <button onclick="switchAdminTab('inbox')" data-tab="inbox" class="admin-tab whitespace-nowrap flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          <span class="flex items-center gap-2.5"><i data-lucide="inbox" class="w-4 h-4"></i><span>Xabarlar</span></span>
+          <span id="admin-unread-badge" class="hidden px-1.5 py-0.5 rounded-full accent-gradient text-white text-[10px] font-bold">0</span>
+        </button>
+        <button onclick="switchAdminTab('system')" data-tab="system" class="admin-tab whitespace-nowrap flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          <i data-lucide="palette" class="w-4 h-4"></i><span>Dizayn &amp; Tizim</span>
+        </button>
+      </nav>
+
+      <div class="hidden lg:flex flex-col gap-2 p-4 border-t" style="border-color: var(--border-subtle);">
+        <button onclick="exitAdminToSite()" class="w-full py-2.5 px-3 rounded-xl surface-card text-xs font-bold flex items-center justify-center gap-2 hover:border-[var(--accent-1)] transition">
+          <i data-lucide="globe" class="w-4 h-4"></i> Saytni ko‘rish
+        </button>
+        <button onclick="logoutAdmin()" class="w-full py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Chiqish
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Content -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-8">
+      <div id="admin-content" class="max-w-5xl mx-auto space-y-6 pb-12"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[95] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. REAL DEVICON CDN REGISTRY & DEFAULT PORTFOLIO DATA
+    // =========================================================================
+    const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
+    const DEVICONS = {
+      'React': `${DEVICON_BASE}/react/react-original.svg`,
+      'React Native': `${DEVICON_BASE}/react/react-original.svg`,
+      'TypeScript': `${DEVICON_BASE}/typescript/typescript-original.svg`,
+      'Node.js': `${DEVICON_BASE}/nodejs/nodejs-original.svg`,
+      'Express': `${DEVICON_BASE}/express/express-original.svg`,
+      'PostgreSQL': `${DEVICON_BASE}/postgresql/postgresql-original.svg`,
+      'Prisma': `${DEVICON_BASE}/prisma/prisma-original.svg`,
+      'PHP': `${DEVICON_BASE}/php/php-original.svg`,
+      'MySQL': `${DEVICON_BASE}/mysql/mysql-original.svg`,
+      'Python': `${DEVICON_BASE}/python/python-original.svg`,
+      'C++': `${DEVICON_BASE}/cplusplus/cplusplus-original.svg`,
+      'Tailwind CSS': `${DEVICON_BASE}/tailwindcss/tailwindcss-original.svg`,
+      'Firebase': `${DEVICON_BASE}/firebase/firebase-original.svg`,
+      'Docker': `${DEVICON_BASE}/docker/docker-original.svg`,
+      'Git': `${DEVICON_BASE}/git/git-original.svg`,
+      'VS Code': `${DEVICON_BASE}/vscode/vscode-original.svg`,
+      'HTML/JS': `${DEVICON_BASE}/javascript/javascript-original.svg`
+    };
+
+    const STORAGE_KEY = 'qilichbek_senior_portfolio_v3';
+    const DEFAULT_PIN = '2026';
+    const FALLBACK_IMG = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=85';
+
+    const DEFAULT_DATA = {
+      site: {
+        theme: 'obsidian', // obsidian | emerald | minimal
+        maintenanceMode: false,
+        maintenanceMessage: 'Hozirda tizimda texnik yangilanish ishlari olib borilmoqda. Tez orada qaytamiz!',
+        visits: 312,
+        sections: {
+          hero: true,
+          marquee: true,
+          bento: true,
+          projects: true,
+          workflow: true,
+          services: true,
+          contact: true
+        }
+      },
+      profile: {
+        name: 'Qilichbek Baratov',
+        role: 'Full-Stack Dasturchi va Tizim Arxitektori',
+        heroLine1: 'Murakkab G‘oyalarni',
+        heroLine2: 'Ishonchli Tizimlarga',
+        heroLine3: 'Aylantiraman.',
+        heroSubtitle: 'Men Qilichbek Baratov — Full-Stack dasturchi, Web/Mobil ilovalar, LMS platformalar va Telegram ekotizimlari arxitektori. Biznesingiz uchun yuqori tezlikdagi, xavfsiz va masshtablanuvchi raqamli mahsulotlar yarataman.',
+        bio: 'Frontend, Backend API, ma\'lumotlar bazasi va bulutli infratuzilmani yagona mustahkam ekotizimga birlashtiraman. Real bizneslar uchun QR-tizimlar, LMS platformalar va SaaS mahsulotlarni noldan ishlab chiqaman.',
+        available: true,
+        availText: 'Yangi loyihalar uchun ochiq • Toshkent',
+        email: 'qilichbek.baratov@gmail.com',
+        phone: '+998 90 123 45 67',
+        telegram: '@qilichbek_dev',
+        github: 'https://github.com/qilichbek',
+        location: 'Toshkent, O‘zbekiston'
+      },
+      skills: [
+        { name: 'React Native', level: 92, icon: DEVICONS['React Native'] },
+        { name: 'TypeScript', level: 90, icon: DEVICONS['TypeScript'] },
+        { name: 'Node.js', level: 94, icon: DEVICONS['Node.js'] },
+        { name: 'PostgreSQL', level: 88, icon: DEVICONS['PostgreSQL'] },
+        { name: 'Prisma', level: 86, icon: DEVICONS['Prisma'] },
+        { name: 'PHP', level: 89, icon: DEVICONS['PHP'] },
+        { name: 'MySQL', level: 90, icon: DEVICONS['MySQL'] },
+        { name: 'Python', level: 87, icon: DEVICONS['Python'] },
+        { name: 'Tailwind CSS', level: 95, icon: DEVICONS['Tailwind CSS'] },
+        { name: 'Firebase', level: 84, icon: DEVICONS['Firebase'] },
+        { name: 'C++', level: 80, icon: DEVICONS['C++'] },
+        { name: 'Docker', level: 82, icon: DEVICONS['Docker'] }
+      ],
+      projects: [
+        {
+          id: 'p-quiz',
+          title: 'Quiz Battle Pro',
+          category: 'Web Platforma',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85',
+          desc: "Real vaqtli interaktiv viktorina va musobaqa platformasi. PIN-kodli o‘yin lobbisi, jonli reyting jadvali, HTML/JS, PHP va MySQL asosida yuqori yuklamaga chidamli qilib ishlab chiqilgan.",
+          tags: ['HTML/JS', 'PHP', 'MySQL'],
+          liveUrl: '#',
+          githubUrl: '#'
+        },
+        {
+          id: 'p-lms',
+          title: 'Smart LMS & Mobil Ilova',
+          category: 'Mobil Ilova',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85',
+          desc: "O‘quv markazlari uchun React Native mobil ilova, Node.js/TypeScript/PostgreSQL/Prisma backend va Telegram webhook integratsiyasi bilan to‘liq ta'lim boshqaruv tizimi.",
+          tags: ['React Native', 'Node.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
+          liveUrl: '#',
+          githubUrl: '#'
+        },
+        {
+          id: 'p-sertifikat',
+          title: 'SertifikatPro.uz',
+          category: 'SaaS',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85',
+          desc: "Raqamli sertifikatlarni avtomatik generatsiya qilish, QR-kod orqali haqiqiyligini verifikatsiya qilish va tashkilotlar uchun SaaS startap boshqaruv platformasi.",
+          tags: ['TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+          liveUrl: '#',
+          githubUrl: '#'
+        },
+        {
+          id: 'p-ecocollect',
+          title: 'EcoCollect',
+          category: 'SaaS',
+          featured: false,
+          image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=85',
+          desc: "Ekologik chiqindilarni yig‘ishni rag‘batlantiruvchi GreenTech va geymifikatsiya web-tizimi. Bonus ballar, ekologik hamkorlik va jonli statistika moduli.",
+          tags: ['React', 'Node.js', 'Firebase', 'Tailwind CSS'],
+          liveUrl: '#',
+          githubUrl: '#'
+        },
+        {
+          id: 'p-guldu',
+          title: 'GULDU Jadval Bot & API',
+          category: 'Bot & API',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85',
+          desc: "Universitet dars jadvali eslatmalari (darsdan 30 daqiqa oldin) va avtomatik parserli Python Telegram boti. Render bulutida 24/7 uzluksiz ishlaydi.",
+          tags: ['Python', 'Docker', 'Git'],
+          liveUrl: '#',
+          githubUrl: '#'
+        },
+        {
+          id: 'p-oshxonapro',
+          title: 'OshxonaPro QR',
+          category: 'Web Platforma',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=85',
+          desc: "Restoranlar uchun stolga QR-menyu, savatcha va jonli oshxona ekrani (KDS) tizimi. Har bir stolga alohida QR-kod va oshpaz/ofitsiant PIN nazorati.",
+          tags: ['HTML/JS', 'Tailwind CSS', 'Node.js'],
+          liveUrl: '#',
+          githubUrl: '#'
+        }
+      ],
+      services: [
+        {
+          id: 's-web',
+          title: 'Web Platforma & SaaS Tizimlar',
+          desc: 'Yuqori tezlikdagi, SEO va PWA optimallashtirilgan korporativ saytlar, CRM/LMS va startap platformalari.',
+          timeline: '7–14 kun',
+          price: '$350 dan',
+          icon: 'globe'
+        },
+        {
+          id: 's-mobile',
+          title: 'Mobil Ilovalar (Android & iOS)',
+          desc: 'React Native yordamida har ikki platformada birdek silliq ishlovchi mobil ilovalar va backend integratsiya.',
+          timeline: '14–30 kun',
+          price: '$500 dan',
+          icon: 'smartphone'
+        },
+        {
+          id: 's-bot',
+          title: 'Telegram Bot & Avtomatlashtirish',
+          desc: 'Python/Node.js asosida onlayn savdo, buyurtma qabul qilish, Webhook va bulutli eslatma botlari.',
+          timeline: '3–7 kun',
+          price: '$150 dan',
+          icon: 'bot'
+        },
+        {
+          id: 's-api',
+          title: 'Backend API & Admin Dashboard',
+          desc: 'PostgreSQL/MySQL, Prisma va xavfsiz REST API arxitekturasi bilan to‘liq boshqaruv panellari.',
+          timeline: '5–10 kun',
+          price: '$250 dan',
+          icon: 'server'
+        }
+      ],
+      messages: [
+        {
+          id: 'm-1',
+          name: 'Sardorbek Alimov',
+          contact: '@sardor_founder',
+          service: 'Web Platforma & SaaS Tizimlar',
+          message: 'Assalomu alaykum Qilichbek! O‘quv markazimiz uchun LMS platforma va mobil ilova bo‘yicha hamkorlik qilmoqchi edik.',
+          read: false,
+          createdAt: new Date(Date.now() - 2400000).toISOString()
+        }
+      ],
+      security: {
+        pinHash: null
+      }
+    };
+
+    let appData = loadData();
+    let activeProjectCat = 'Barchasi';
+    let isAdminAuth = sessionStorage.getItem('qb_admin_auth') === '1';
+    let currentAdminTab = 'overview';
+    let editingProjectId = null;
+    let failedAttempts = 0;
+    let lockoutUntil = 0;
+    let deferredPrompt = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+          ...parsed,
+          site: { ...DEFAULT_DATA.site, ...(parsed.site || {}), sections: { ...DEFAULT_DATA.site.sections, ...((parsed.site && parsed.site.sections) || {}) } },
+          profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
+          security: { ...DEFAULT_DATA.security, ...(parsed.security || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. SHA-256 HASHING
+    // =========================================================================
+    async function sha256(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    async function ensurePinHash() {
+      if (!appData.security.pinHash) {
+        appData.security.pinHash = await sha256(DEFAULT_PIN);
+        saveData();
+      }
+    }
+
+    // =========================================================================
+    // 3. THEME & PWA SETUP
+    // =========================================================================
+    function applyTheme(themeName) {
+      const t = themeName || appData.site.theme || 'obsidian';
+      appData.site.theme = t;
+      document.body.setAttribute('data-theme', t);
+      const colors = { obsidian: '#07090E', emerald: '#050B10', minimal: '#F8FAFC' };
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', colors[t] || '#07090E');
+    }
+
+    function initPWA() {
+      const svgIcon = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B2B"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>
+          <rect width="512" height="512" rx="120" fill="#07090E"/>
+          <rect x="24" y="24" width="464" height="464" rx="100" fill="none" stroke="url(#g)" stroke-width="18"/>
+          <text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" fill="url(#g)" font-family="sans-serif" font-weight="800" font-size="210">QB</text>
+        </svg>`
+      )}`;
+
+      try {
+        const manifest = {
+          name: 'Qilichbek Baratov — Portfolio & Web App',
+          short_name: 'Qilichbek.dev',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#07090E',
+          theme_color: '#FF6B2B',
+          icons: [{ src: svgIcon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+        };
+        const url = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = url;
+        document.head.appendChild(link);
+      } catch (e) {}
+
+      if ('serviceWorker' in navigator) {
+        try {
+          const swBlob = new Blob([`self.addEventListener('fetch', () => {});`], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        } catch (e) {}
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+    }
+
+    async function handlePwaInstallClick() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (outcome === 'accepted') {
+          showToast('Ilova o‘rnatildi!', 'Qilichbek.dev endi qurilmangizda tayyor.', 'check-circle');
+          return;
+        }
+      }
+      document.getElementById('pwa-modal').classList.remove('hidden');
+      refreshIcons();
+    }
+    function closePwaModal() { document.getElementById('pwa-modal').classList.add('hidden'); }
+
+    // =========================================================================
+    // 4. GSAP 3.12.5 + SCROLLTRIGGER KINETIC MOTION ARCHITECTURE
+    // =========================================================================
+    function initGSAPMotion() {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || typeof gsap === 'undefined') return;
+
+      if (typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      // 1. Masked Headline Line Reveal on Load
+      gsap.from('.hero-line', {
+        yPercent: 110,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity'
+      });
+
+      gsap.from('.hero-stagger', {
+        y: 22,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.09,
+        delay: 0.25,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      // 2. Continuous Subtle Float for Architecture Showcase Badges
+      gsap.to('.float-badge', {
+        y: -8,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+      gsap.to('.float-badge-alt', {
+        y: 8,
+        duration: 3.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      if (typeof ScrollTrigger !== 'undefined') {
+        // 3. Top Reading Progress Bar
+        gsap.to('#scroll-progress', {
+          width: '100%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.body,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.15
+          }
+        });
+
+        // 4. Scroll-Triggered Section Reveals
+        gsap.utils.toArray('.gsap-reveal').forEach(el => {
+          gsap.from(el, {
+            y: 34,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true
+            }
+          });
+        });
+
+        // 5. Staggered Bento Cards Entrance
+        gsap.from('.gsap-stagger', {
+          y: 32,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#bento',
+            start: 'top 80%',
+            once: true
+          }
+        });
+
+        // 6. Scroll-Linked Vertical Timeline Fill in "Ishlash Jarayoni"
+        gsap.to('#workflow-line-fill', {
+          height: '100%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#workflow-timeline',
+            start: 'top 68%',
+            end: 'bottom 72%',
+            scrub: 0.3
+          }
+        });
+
+        // 7. Subtle Parallax Image Scaling on Scroll
+        gsap.to('.parallax-img', {
+          scale: 1.09,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      }
+    }
+
+    // 3D Tilt on Architecture Showcase + Spotlight on Bento + Magnetic Buttons
+    function initInteractiveEffects() {
+      // Bento Spotlight
+      document.addEventListener('mousemove', (e) => {
+        document.querySelectorAll('.bento-card').forEach(card => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+
+      // Hero 3D Tilt Showcase
+      const stage = document.getElementById('arch-showcase');
+      if (stage) {
+        stage.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 1024) return;
+          const r = stage.getBoundingClientRect();
+          const rx = (((e.clientY - r.top) / r.height) - 0.5) * -7;
+          const ry = (((e.clientX - r.left) / r.width) - 0.5) * 7;
+          stage.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        stage.addEventListener('mouseleave', () => {
+          stage.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      // Magnetic Hover Buttons
+      document.querySelectorAll('.magnetic-btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 1024) return;
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+          btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDER PUBLIC SITE
+    // =========================================================================
+    function renderPublicSite() {
+      applyTheme(appData.site.theme);
+
+      // Maintenance mode
+      const mScreen = document.getElementById('maintenance-screen');
+      document.getElementById('maintenance-msg-view').textContent = appData.site.maintenanceMessage;
+      mScreen.classList.toggle('hidden', !(appData.site.maintenanceMode && !isAdminAuth));
+
+      // Section visibility toggles
+      Object.entries(appData.site.sections).forEach(([id, vis]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !vis);
+      });
+
+      const p = appData.profile;
+      document.getElementById('nav-brand-name').textContent = p.name;
+      document.getElementById('footer-name').textContent = p.name;
+      document.getElementById('hero-avail-pill').classList.toggle('hidden', !p.available);
+      document.getElementById('hero-avail-text').textContent = p.availText;
+      document.getElementById('hero-title-1').textContent = p.heroLine1;
+      document.getElementById('hero-title-2').textContent = p.heroLine2;
+      document.getElementById('hero-title-3').textContent = p.heroLine3;
+      document.getElementById('hero-subtitle').textContent = p.heroSubtitle;
+      document.getElementById('bento-bio-text').textContent = p.bio;
+
+      // Real Devicon Tech Stack Marquee
+      const marqueeItems = appData.skills.map(sk => `
+        <div class="px-4 py-2.5 rounded-2xl surface-card inline-flex items-center gap-2.5 shrink-0">
+          ${sk.icon ? `<img src="${sk.icon}" alt="${sk.name}" class="w-5 h-5 object-contain" onerror="this.style.display='none'" />` : `<i data-lucide="code-2" class="w-4 h-4" style="color: var(--accent-2);"></i>`}
+          <span class="font-mono text-xs font-semibold">${sk.name}</span>
+        </div>
+      `).join('');
+      document.getElementById('tech-marquee-track').innerHTML = marqueeItems + marqueeItems;
+
+      // Bento Skills Progress Bars with Real Devicons
+      document.getElementById('bento-skills-bars').innerHTML = appData.skills.slice(0, 5).map(sk => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="inline-flex items-center gap-2 font-bold">
+              ${sk.icon ? `<img src="${sk.icon}" alt="${sk.name}" class="w-4 h-4" onerror="this.style.display='none'" />` : ''}
+              <span>${sk.name}</span>
+            </span>
+            <span class="font-mono text-[11px] text-sec">${sk.level || 90}%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-surface-2);">
+            <div class="h-full rounded-full accent-gradient" style="width: ${sk.level || 90}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Projects Grid
+      renderProjects();
+
+      // Services Grid
+      document.getElementById('services-grid').innerHTML = appData.services.map(s => `
+        <div class="bento-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl accent-gradient text-white flex items-center justify-center" style="box-shadow: var(--shadow-glow);">
+                <i data-lucide="${s.icon || 'sparkles'}" class="w-5 h-5"></i>
+              </div>
+              <div class="text-right">
+                <div class="font-mono text-xs font-bold" style="color: var(--accent-2);">${s.price}</div>
+                <div class="font-mono text-[10px] text-mut">${s.timeline || 'Kelishiladi'}</div>
+              </div>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold">${s.title}</h3>
+            <p class="text-sec text-sm leading-relaxed">${s.desc}</p>
+          </div>
+          <button onclick="selectService('${s.title.replace(/'/g, "\\'")}')" class="w-full py-3 rounded-2xl surface-card hover:border-[var(--accent-1)] text-sm font-bold transition inline-flex items-center justify-center gap-2">
+            <span>Buyurtma berish</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // Direct Contact Links
+      document.getElementById('contact-links-list').innerHTML = `
+        <a href="https://t.me/${p.telegram.replace('@', '')}" target="_blank" class="flex items-center gap-3 p-3.5 rounded-2xl transition hover:border-[var(--accent-1)]" style="background: var(--bg-surface-2); border: 1px solid var(--border-subtle);">
+          <i data-lucide="send" class="w-4 h-4" style="color: var(--accent-2);"></i>
+          <div><div class="font-mono text-[10px] text-mut uppercase">Telegram</div><div class="text-sm font-bold">${p.telegram}</div></div>
+        </a>
+        <a href="mailto:${p.email}" class="flex items-center gap-3 p-3.5 rounded-2xl transition hover:border-[var(--accent-1)]" style="background: var(--bg-surface-2); border: 1px solid var(--border-subtle);">
+          <i data-lucide="mail" class="w-4 h-4" style="color: var(--accent-2);"></i>
+          <div><div class="font-mono text-[10px] text-mut uppercase">Email</div><div class="text-sm font-bold">${p.email}</div></div>
+        </a>
+        <a href="${p.github}" target="_blank" class="flex items-center gap-3 p-3.5 rounded-2xl transition hover:border-[var(--accent-1)]" style="background: var(--bg-surface-2); border: 1px solid var(--border-subtle);">
+          <i data-lucide="github" class="w-4 h-4" style="color: var(--accent-2);"></i>
+          <div><div class="font-mono text-[10px] text-mut uppercase">GitHub</div><div class="text-sm font-bold">${p.github.replace('https://', '')}</div></div>
+        </a>
+        <div class="flex items-center gap-3 p-3.5 rounded-2xl" style="background: var(--bg-surface-2); border: 1px solid var(--border-subtle);">
+          <i data-lucide="map-pin" class="w-4 h-4" style="color: var(--highlight);"></i>
+          <div><div class="font-mono text-[10px] text-mut uppercase">Lokatsiya</div><div class="text-sm font-bold">${p.location || 'Toshkent, O‘zbekiston'}</div></div>
+        </div>
+      `;
+
+      document.getElementById('c-service').innerHTML =
+        appData.services.map(s => `<option value="${s.title}">${s.title}</option>`).join('') +
+        `<option value="Boshqa / Hamkorlik">Boshqa / Hamkorlik</option>`;
+
+      refreshIcons();
+    }
+
+    function renderProjects() {
+      const cats = ['Barchasi', 'Web Platforma', 'Mobil Ilova', 'Bot & API', 'SaaS'];
+      document.getElementById('project-filters').innerHTML = cats.map(c => `
+        <button onclick="activeProjectCat='${c}'; renderProjects()"
+          class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition ${
+            activeProjectCat === c ? 'glow-btn' : 'surface-card text-sec hover:text-[var(--text-primary)]'
+          }">${c}</button>
+      `).join('');
+
+      const list = activeProjectCat === 'Barchasi'
+        ? appData.projects
+        : appData.projects.filter(p => p.category === activeProjectCat);
+
+      document.getElementById('projects-grid').innerHTML = list.map(p => `
+        <article onclick="openProjectModal('${p.id}')" class="bento-card rounded-[1.85rem] overflow-hidden cursor-pointer flex flex-col justify-between group">
+          <div class="relative h-56 overflow-hidden bg-[#0A0E17]">
+            <img src="${p.image || FALLBACK_IMG}" alt="${p.title}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07090E] via-transparent to-black/25"></div>
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-[10px] font-mono font-bold text-white border border-white/10">${p.category}</span>
+              ${p.featured ? `<span class="px-2.5 py-1 rounded-lg accent-gradient text-[10px] font-mono font-bold text-white">FEATURED</span>` : ''}
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-display text-lg font-bold group-hover:text-[var(--accent-2)] transition flex items-center justify-between">
+                <span>${p.title}</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-60 group-hover:opacity-100 transition"></i>
+              </h3>
+              <p class="text-sec text-xs sm:text-sm mt-1.5 line-clamp-2 leading-relaxed">${p.desc}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t" style="border-color: var(--border-subtle);">
+              ${(p.tags || []).slice(0, 4).map(t => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[10px] font-semibold" style="background: var(--bg-surface-2);">
+                  ${DEVICONS[t] ? `<img src="${DEVICONS[t]}" alt="${t}" class="w-3.5 h-3.5" />` : ''}
+                  <span>${t}</span>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+      refreshIcons();
+    }
+
+    function openProjectModal(id) {
+      const p = appData.projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('pm-img').src = p.image || FALLBACK_IMG;
+      document.getElementById('pm-cat').textContent = p.category;
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-desc').textContent = p.desc;
+      document.getElementById('pm-tags').innerHTML = (p.tags || []).map(t => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-xs font-semibold" style="background: var(--bg-surface-2);">
+          ${DEVICONS[t] ? `<img src="${DEVICONS[t]}" alt="${t}" class="w-4 h-4" />` : ''}
+          <span>${t}</span>
+        </span>
+      `).join('');
+      document.getElementById('pm-live').href = p.liveUrl || '#';
+      document.getElementById('pm-github').href = p.githubUrl || '#';
+      document.getElementById('project-modal').classList.remove('hidden');
+      refreshIcons();
+    }
+    function closeProjectModal() { document.getElementById('project-modal').classList.add('hidden'); }
+
+    function selectService(title) {
+      const sel = document.getElementById('c-service');
+      if (sel) sel.value = title;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('c-name').focus();
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      appData.messages.unshift({
+        id: 'm-' + Date.now(),
+        name: document.getElementById('c-name').value.trim(),
+        contact: document.getElementById('c-contact').value.trim(),
+        service: document.getElementById('c-service').value,
+        message: document.getElementById('c-message').value.trim(),
+        read: false,
+        createdAt: new Date().toISOString()
+      });
+      saveData();
+      e.target.reset();
+      updateUnreadBadge();
+      showToast('So‘rovingiz qabul qilindi!', 'Xabar Admin paneliga muvaffaqiyatli saqlandi.', 'send');
+    }
+
+    // =========================================================================
+    // 6. PROTECTED ADMIN DASHBOARD (SHA-256 + 15s LOCKOUT + 6 TABS)
+    // =========================================================================
+    function openAdminGate() {
+      if (isAdminAuth) { openAdminDashboard(); return; }
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-gate-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-pin-input').focus(), 80);
+      refreshIcons();
+    }
+    function closeAdminGate() { document.getElementById('admin-gate-modal').classList.add('hidden'); }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const err = document.getElementById('admin-login-error');
+      const now = Date.now();
+      if (now < lockoutUntil) {
+        err.textContent = `Bloklangan! ${Math.ceil((lockoutUntil - now) / 1000)} soniyadan so‘ng qayta urining.`;
+        err.classList.remove('hidden');
+        return;
+      }
+      await ensurePinHash();
+      const hashed = await sha256(document.getElementById('admin-pin-input').value.trim());
+      if (hashed === appData.security.pinHash) {
+        failedAttempts = 0;
+        isAdminAuth = true;
+        sessionStorage.setItem('qb_admin_auth', '1');
+        closeAdminGate();
+        openAdminDashboard();
+        showToast('Xush kelibsiz, Admin!', 'To‘liq boshqaruv paneli ochildi.', 'shield-check');
+      } else {
+        failedAttempts++;
+        if (failedAttempts >= 5) {
+          lockoutUntil = Date.now() + 15000;
+          failedAttempts = 0;
+          err.textContent = '5 marta xato! Tizim 15 soniyaga bloklandi.';
+        } else {
+          err.textContent = `PIN noto‘g‘ri! Qolgan urinishlar: ${5 - failedAttempts}`;
+        }
+        err.classList.remove('hidden');
+      }
+    }
+
+    function openAdminDashboard() {
+      document.getElementById('admin-dashboard').classList.remove('hidden');
+      updateUnreadBadge();
+      switchAdminTab(currentAdminTab);
+    }
+    function exitAdminToSite() {
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      renderPublicSite();
+    }
+    function logoutAdmin() {
+      isAdminAuth = false;
+      sessionStorage.removeItem('qb_admin_auth');
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      renderPublicSite();
+      showToast('Chiqildi', 'Admin sessiyasi yopildi.', 'lock');
+    }
+
+    function updateUnreadBadge() {
+      const n = appData.messages.filter(m => !m.read).length;
+      const b = document.getElementById('admin-unread-badge');
+      if (b) { b.textContent = n; b.classList.toggle('hidden', n === 0); }
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `admin-tab whitespace-nowrap flex items-center ${btn.dataset.tab === 'inbox' ? 'justify-between' : ''} gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+          active ? 'glow-btn' : 'text-sec hover:text-[var(--text-primary)]'
+        }`;
+      });
+      const c = document.getElementById('admin-content');
+      if (tab === 'overview') renderAdminOverview(c);
+      else if (tab === 'profile') renderAdminProfile(c);
+      else if (tab === 'projects') renderAdminProjects(c);
+      else if (tab === 'services_skills') renderAdminServicesSkills(c);
+      else if (tab === 'inbox') renderAdminInbox(c);
+      else if (tab === 'system') renderAdminSystem(c);
+      refreshIcons();
+    }
+
+    // TAB 1: OVERVIEW
+    function renderAdminOverview(c) {
+      const unread = appData.messages.filter(m => !m.read).length;
+      const themeNames = { obsidian: 'Kino Obsidian & Mis', emerald: "Zumrad & Tungi Ko'k", minimal: "Yorug' Minimalizm" };
+      c.innerHTML = `
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">Umumiy ko‘rinish</h2>
+          <p class="text-sec text-sm mt-0.5">Sayt statistikasi va tezkor holat nazorati.</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="surface-card rounded-3xl p-5"><div class="font-mono text-xs text-sec">TASHRIFLAR</div><div class="font-display text-3xl font-bold text-accent-gradient mt-1">${appData.site.visits}</div></div>
+          <div class="surface-card rounded-3xl p-5"><div class="font-mono text-xs text-sec">LOYIHALAR</div><div class="font-display text-3xl font-bold mt-1">${appData.projects.length}</div></div>
+          <div class="surface-card rounded-3xl p-5"><div class="font-mono text-xs text-sec">XABARLAR / YANGI</div><div class="font-display text-3xl font-bold text-emerald-400 mt-1">${appData.messages.length} / ${unread}</div></div>
+          <div class="surface-card rounded-3xl p-5"><div class="font-mono text-xs text-sec">FAOL MAVZU</div><div class="font-display text-base font-bold mt-2">${themeNames[appData.site.theme] || 'Obsidian'}</div></div>
+        </div>
+        <div class="surface-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="font-bold text-base">Texnik ishlar rejimi</div>
+            <div class="text-xs text-sec mt-0.5">Yoqilganda oddiy tashrif buyuruvchilarga texnik ishlar ekrani ko‘rinadi.</div>
+          </div>
+          <button onclick="appData.site.maintenanceMode=!appData.site.maintenanceMode; saveData(); renderPublicSite(); switchAdminTab('overview');"
+            class="px-5 py-2.5 rounded-2xl text-xs font-bold ${appData.site.maintenanceMode ? 'bg-rose-600 text-white' : 'glow-btn'}">
+            ${appData.site.maintenanceMode ? 'Rejimni o‘chirish' : 'Texnik rejimni yoqish'}
+          </button>
+        </div>
+      `;
+    }
+
+    // TAB 2: PROFILE & HERO
+    function renderAdminProfile(c) {
+      const p = appData.profile;
+      c.innerHTML = `
+        <h2 class="font-display text-2xl font-bold">Profil &amp; Hero Sozlamalari</h2>
+        <form onsubmit="saveAdminProfile(event)" class="surface-card rounded-3xl p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs text-sec mb-1">Ism-familiya</label><input id="ap-name" value="${p.name}" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-sm" /></div>
+            <div><label class="block text-xs text-sec mb-1">Lavozim</label><input id="ap-role" value="${p.role}" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-sm" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label class="block text-xs text-sec mb-1">Hero Sarlavha 1</label><input id="ap-h1" value="${p.heroLine1}" class="theme-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+            <div><label class="block text-xs text-sec mb-1">Hero Sarlavha 2 (Gradient)</label><input id="ap-h2" value="${p.heroLine2}" class="theme-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+            <div><label class="block text-xs text-sec mb-1">Hero Sarlavha 3</label><input id="ap-h3" value="${p.heroLine3}" class="theme-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+          </div>
+          <div><label class="block text-xs text-sec mb-1">Hero Tavsif</label><textarea id="ap-sub" rows="2" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-sm">${p.heroSubtitle}</textarea></div>
+          <div><label class="block text-xs text-sec mb-1">Arxitektura Bio</label><textarea id="ap-bio" rows="2" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-sm">${p.bio}</textarea></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs text-sec mb-1">Holat matni</label><input id="ap-avail-t" value="${p.availText}" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-sm" /></div>
+            <label class="flex items-center gap-2.5 pt-5 cursor-pointer"><input id="ap-avail" type="checkbox" ${p.available ? 'checked' : ''} class="w-4 h-4 accent-[#FF6B2B]" /><span class="text-sm font-bold">Ochiq belgisini ko‘rsatish</span></label>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div><label class="block text-xs text-sec mb-1">Telegram</label><input id="ap-tg" value="${p.telegram}" class="theme-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+            <div><label class="block text-xs text-sec mb-1">Email</label><input id="ap-em" value="${p.email}" class="theme-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+            <div><label class="block text-xs text-sec mb-1">GitHub</label><input id="ap-gh" value="${p.github}" class="theme-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+            <div><label class="block text-xs text-sec mb-1">Lokatsiya</label><input id="ap-loc" value="${p.location || 'Toshkent, O‘zbekiston'}" class="theme-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+          </div>
+          <button type="submit" class="glow-btn px-6 py-3 rounded-2xl text-sm font-bold">Saqlash</button>
+        </form>
+      `;
+    }
+
+    function saveAdminProfile(e) {
+      e.preventDefault();
+      const p = appData.profile;
+      p.name = document.getElementById('ap-name').value.trim();
+      p.role = document.getElementById('ap-role').value.trim();
+      p.heroLine1 = document.getElementById('ap-h1').value.trim();
+      p.heroLine2 = document.getElementById('ap-h2').value.trim();
+      p.heroLine3 = document.getElementById('ap-h3').value.trim();
+      p.heroSubtitle = document.getElementById('ap-sub').value.trim();
+      p.bio = document.getElementById('ap-bio').value.trim();
+      p.availText = document.getElementById('ap-avail-t').value.trim();
+      p.available = document.getElementById('ap-avail').checked;
+      p.telegram = document.getElementById('ap-tg').value.trim();
+      p.email = document.getElementById('ap-em').value.trim();
+      p.github = document.getElementById('ap-gh').value.trim();
+      p.location = document.getElementById('ap-loc').value.trim();
+      saveData(); renderPublicSite();
+      showToast('Profil yangilandi!', 'O‘zgarishlar jonli saqlandi.', 'check-circle');
+    }
+
+    // TAB 3: PROJECTS CRUD
+    function renderAdminProjects(c) {
+      const ed = editingProjectId ? appData.projects.find(x => x.id === editingProjectId) : null;
+      c.innerHTML = `
+        <h2 class="font-display text-2xl font-bold">Loyihalar Boshqaruvi</h2>
+        <form onsubmit="saveAdminProject(event)" class="surface-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-base">${ed ? 'Loyihani tahrirlash' : 'Yangi loyiha qo‘shish'}</h3>
+            ${ed ? `<button type="button" onclick="editingProjectId=null; switchAdminTab('projects')" class="text-xs text-rose-400 font-bold">Bekor qilish</button>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="pr-t" required value="${ed ? ed.title : ''}" placeholder="Loyiha nomi" class="theme-input px-3.5 py-2.5 rounded-xl text-sm" />
+            <select id="pr-c" class="theme-input px-3.5 py-2.5 rounded-xl text-sm">
+              ${['Web Platforma', 'Mobil Ilova', 'Bot & API', 'SaaS'].map(cat => `<option value="${cat}" ${ed && ed.category === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="pr-i" value="${ed ? ed.image : ''}" placeholder="Unsplash Rasm URL" class="theme-input px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="pr-l" value="${ed ? ed.liveUrl : '#'}" placeholder="Live Demo URL" class="theme-input px-3.5 py-2.5 rounded-xl text-sm" />
+            <input id="pr-g" value="${ed ? ed.githubUrl : '#'}" placeholder="GitHub URL" class="theme-input px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <input id="pr-tags" value="${ed ? ed.tags.join(', ') : ''}" placeholder="Texnologiyalar (masalan: React, Node.js, PostgreSQL)" class="theme-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          <textarea id="pr-d" required rows="2" placeholder="Loyiha tavsifi..." class="theme-input w-full px-3.5 py-2.5 rounded-xl text-sm">${ed ? ed.desc : ''}</textarea>
+          <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+            <input id="pr-f" type="checkbox" ${!ed || ed.featured ? 'checked' : ''} class="w-4 h-4 accent-[#FF6B2B]" />
+            <span>Featured (Tanlangan) sifatida belgilash</span>
+          </label>
+          <button type="submit" class="glow-btn px-6 py-2.5 rounded-xl text-sm font-bold">${ed ? 'Yangilash' : 'Qo‘shish'}</button>
+        </form>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${appData.projects.map(p => `
+            <div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${p.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm truncate">${p.title}</div>
+                  <div class="font-mono text-[11px]" style="color: var(--accent-2);">${p.category}</div>
+                </div>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="editingProjectId='${p.id}'; switchAdminTab('projects')" class="p-2 rounded-lg surface-card"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button onclick="appData.projects=appData.projects.filter(x=>x.id!=='${p.id}'); saveData(); renderPublicSite(); switchAdminTab('projects');" class="p-2 rounded-lg bg-rose-500/15 text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function saveAdminProject(e) {
+      e.preventDefault();
+      const obj = {
+        id: editingProjectId || ('p-' + Date.now()),
+        title: document.getElementById('pr-t').value.trim(),
+        category: document.getElementById('pr-c').value,
+        image: document.getElementById('pr-i').value.trim() || FALLBACK_IMG,
+        liveUrl: document.getElementById('pr-l').value.trim() || '#',
+        githubUrl: document.getElementById('pr-g').value.trim() || '#',
+        tags: document.getElementById('pr-tags').value.split(',').map(s => s.trim()).filter(Boolean),
+        desc: document.getElementById('pr-d').value.trim(),
+        featured: document.getElementById('pr-f').checked
+      };
+      if (editingProjectId) {
+        const idx = appData.projects.findIndex(x => x.id === editingProjectId);
+        if (idx >= 0) appData.projects[idx] = obj;
+        editingProjectId = null;
+      } else {
+        appData.projects.unshift(obj);
+      }
+      saveData(); renderPublicSite(); switchAdminTab('projects');
+      showToast('Loyiha saqlandi!', obj.title, 'folder-kanban');
+    }
+
+    // TAB 4: SERVICES & SKILLS CRUD
+    function renderAdminServicesSkills(c) {
+      c.innerHTML = `
+        <h2 class="font-display text-2xl font-bold">Xizmatlar &amp; Ko‘nikmalar</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="surface-card rounded-3xl p-6 space-y-4">
+            <h3 class="font-bold">Ko‘nikma qo‘shish</h3>
+            <div class="flex gap-2">
+              <input id="new-sk-name" placeholder="Masalan: Docker" class="theme-input flex-1 px-3 py-2 rounded-xl text-sm" />
+              <input id="new-sk-lvl" type="number" min="10" max="100" value="90" class="theme-input w-20 px-2.5 py-2 rounded-xl text-sm text-center" />
+              <button onclick="addSkill()" class="glow-btn px-4 py-2 rounded-xl text-xs font-bold">Qo‘shish</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${appData.skills.map((s, idx) => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-xs" style="background: var(--bg-surface-2);">
+                  ${s.name} (${s.level}%)
+                  <button onclick="appData.skills.splice(${idx},1); saveData(); renderPublicSite(); switchAdminTab('services_skills');" class="text-rose-400 font-bold">×</button>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="surface-card rounded-3xl p-6 space-y-4">
+            <h3 class="font-bold">Xizmat qo‘shish</h3>
+            <form onsubmit="addService(event)" class="space-y-2.5">
+              <input id="ns-t" required placeholder="Xizmat nomi" class="theme-input w-full px-3 py-2 rounded-xl text-sm" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="ns-p" required placeholder="Narx ($300 dan)" class="theme-input px-3 py-2 rounded-xl text-sm" />
+                <input id="ns-tm" required placeholder="Muddat (7 kun)" class="theme-input px-3 py-2 rounded-xl text-sm" />
+              </div>
+              <input id="ns-d" required placeholder="Qisqa tavsif" class="theme-input w-full px-3 py-2 rounded-xl text-sm" />
+              <button type="submit" class="glow-btn w-full py-2.5 rounded-xl text-xs font-bold">Qo‘shish</button>
+            </form>
+            <div class="space-y-2">
+              ${appData.services.map(s => `
+                <div class="flex items-center justify-between p-3 rounded-xl text-xs" style="background: var(--bg-surface-2);">
+                  <div><div class="font-bold">${s.title}</div><div style="color: var(--accent-2);">${s.price} • ${s.timeline || ''}</div></div>
+                  <button onclick="appData.services=appData.services.filter(x=>x.id!=='${s.id}'); saveData(); renderPublicSite(); switchAdminTab('services_skills');" class="text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addSkill() {
+      const name = document.getElementById('new-sk-name').value.trim();
+      const level = parseInt(document.getElementById('new-sk-lvl').value, 10) || 85;
+      if (!name) return;
+      appData.skills.push({ name, level, icon: DEVICONS[name] || '' });
+      saveData(); renderPublicSite(); switchAdminTab('services_skills');
+    }
+
+    function addService(e) {
+      e.preventDefault();
+      appData.services.push({
+        id: 's-' + Date.now(),
+        title: document.getElementById('ns-t').value.trim(),
+        price: document.getElementById('ns-p').value.trim(),
+        timeline: document.getElementById('ns-tm').value.trim(),
+        desc: document.getElementById('ns-d').value.trim(),
+        icon: 'sparkles'
+      });
+      saveData(); renderPublicSite(); switchAdminTab('services_skills');
+    }
+
+    // TAB 5: INBOX
+    function renderAdminInbox(c) {
+      c.innerHTML = `
+        <h2 class="font-display text-2xl font-bold">Xabarlar (${appData.messages.length})</h2>
+        <div class="space-y-3">
+          ${appData.messages.length === 0 ? '<div class="surface-card rounded-3xl p-8 text-center text-sec text-sm">Xabarlar yo‘q.</div>' : appData.messages.map(m => `
+            <div class="surface-card rounded-3xl p-5 space-y-3" style="${!m.read ? 'border-color: var(--accent-1);' : ''}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div><span class="font-bold">${m.name}</span> <span class="font-mono text-xs ml-2" style="color: var(--accent-2);">${m.contact}</span></div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${!m.read ? 'accent-gradient text-white' : 'bg-emerald-500/15 text-emerald-400'}">${!m.read ? 'Yangi' : 'O‘qilgan'}</span>
+              </div>
+              <div class="font-mono text-[11px] text-sec">${m.service} • ${new Date(m.createdAt).toLocaleString('uz-UZ')}</div>
+              <p class="text-sm p-3.5 rounded-2xl" style="background: var(--bg-surface-2);">${m.message}</p>
+              <div class="flex gap-2">
+                <button onclick="toggleMsgRead('${m.id}')" class="px-3.5 py-1.5 rounded-xl surface-card text-xs font-bold">${m.read ? 'O‘qilmagan qilish' : 'O‘qildi'}</button>
+                <button onclick="appData.messages=appData.messages.filter(x=>x.id!=='${m.id}'); saveData(); updateUnreadBadge(); switchAdminTab('inbox');" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold ml-auto">O‘chirish</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleMsgRead(id) {
+      const m = appData.messages.find(x => x.id === id);
+      if (m) m.read = !m.read;
+      saveData(); updateUnreadBadge(); switchAdminTab('inbox');
+    }
+
+    // TAB 6: DESIGN & SYSTEM CONTROL
+    function renderAdminSystem(c) {
+      const themes = [
+        { id: 'obsidian', name: 'Kino Obsidian & Mis', colors: ['#07090E', '#FF6B2B', '#F59E0B'] },
+        { id: 'emerald', name: "Zumrad & Tungi Ko'k", colors: ['#050B10', '#10B981', '#06B6D4'] },
+        { id: 'minimal', name: "Yorug' Minimalizm", colors: ['#F8FAFC', '#EA580C', '#0284C7'] }
+      ];
+      const secNames = {
+        hero: 'Hero',
+        marquee: 'Texnologiyalar (Marquee)',
+        bento: 'Afzalliklar (Bento)',
+        projects: 'Loyihalar',
+        workflow: 'Ishlash Jarayoni',
+        services: 'Xizmatlar',
+        contact: 'Aloqa'
+      };
+
+      c.innerHTML = `
+        <h2 class="font-display text-2xl font-bold">Dizayn &amp; Tizim Nazorati</h2>
+
+        <!-- 3 Live Themes -->
+        <div class="surface-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-bold">Ranglar Mavzusi</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${themes.map(t => `
+              <button onclick="applyTheme('${t.id}'); saveData(); switchAdminTab('system'); showToast('Mavzu o‘zgardi', '${t.name}', 'palette');"
+                class="p-4 rounded-2xl text-left transition border-2 ${appData.site.theme === t.id ? 'border-[var(--accent-1)]' : 'border-transparent'}" style="background: var(--bg-surface-2);">
+                <div class="flex items-center gap-2 mb-3">
+                  ${t.colors.map(col => `<span class="w-6 h-6 rounded-full border border-white/20" style="background:${col}"></span>`).join('')}
+                </div>
+                <div class="font-bold text-sm">${t.name}</div>
+                <div class="font-mono text-[10px] text-sec mt-0.5">${appData.site.theme === t.id ? 'FAOL' : 'Tanlash'}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Section Visibility -->
+        <div class="surface-card rounded-3xl p-6 space-y-4">
+          <h3 class="font-bold">Bo‘limlarni ko‘rsatish / yashirish</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${Object.entries(secNames).map(([k, label]) => `
+              <label class="flex items-center justify-between p-3.5 rounded-2xl cursor-pointer" style="background: var(--bg-surface-2);">
+                <span class="text-sm font-bold">${label}</span>
+                <input type="checkbox" ${appData.site.sections[k] ? 'checked' : ''} onchange="appData.site.sections['${k}']=this.checked; saveData(); renderPublicSite();" class="w-4 h-4 accent-[#FF6B2B]" />
+              </label>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- PIN & JSON Backup -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <form onsubmit="changePin(event)" class="surface-card rounded-3xl p-6 space-y-4">
+            <h3 class="font-bold">Admin PIN-kodini o‘zgartirish</h3>
+            <input id="sec-pin" required type="password" minlength="4" placeholder="Yangi PIN (kamida 4 belgi)" class="theme-input w-full px-3.5 py-2.5 rounded-xl font-mono text-sm" />
+            <button type="submit" class="glow-btn w-full py-3 rounded-xl text-sm font-bold">PIN-kodni yangilash</button>
+          </form>
+
+          <div class="surface-card rounded-3xl p-6 space-y-3">
+            <h3 class="font-bold">Zaxira nusxa (JSON)</h3>
+            <div class="flex gap-2">
+              <button onclick="exportJSON()" class="glow-btn flex-1 py-2.5 rounded-xl text-xs font-bold">Eksport (JSON)</button>
+              <label class="surface-card flex-1 py-2.5 rounded-xl text-xs font-bold text-center cursor-pointer">
+                Import (JSON)
+                <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+              </label>
+            </div>
+            <button onclick="resetDefaults()" class="w-full py-2.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold">Standart holatga qaytarish</button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function changePin(e) {
+      e.preventDefault();
+      const val = document.getElementById('sec-pin').value.trim();
+      if (val.length < 4) return;
+      appData.security.pinHash = await sha256(val);
+      saveData(); e.target.reset();
+      showToast('PIN yangilandi!', 'SHA-256 xesh bilan saqlandi.', 'key-round');
+    }
+
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }));
+      a.download = `qilichbek-portfolio-backup-${Date.now()}.json`;
+      a.click();
+      showToast('Eksport qilindi', 'JSON fayl yuklab olindi.', 'download');
+    }
+
+    function importJSON(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.profile && parsed.projects) {
+            appData = parsed; saveData(); renderPublicSite(); switchAdminTab('overview');
+            showToast('Tiklandi!', 'Zaxira nusxa yuklandi.', 'check-circle');
+          }
+        } catch (err) {
+          showToast('Xatolik', 'Noto‘g‘ri JSON fayl.', 'alert-circle');
+        }
+      };
+      r.readAsText(f);
+    }
+
+    function resetDefaults() {
+      const hash = appData.security.pinHash;
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      appData.security.pinHash = hash;
+      saveData(); renderPublicSite(); switchAdminTab('system');
+      showToast('Tiklandi', 'Standart sozlamalar qaytarildi.', 'refresh-cw');
+    }
+
+    // =========================================================================
+    // 7. HELPERS, KEYBOARD SHORTCUT & BOOTSTRAP
+    // =========================================================================
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    function refreshIcons() { if (typeof lucide !== 'undefined') lucide.createIcons(); }
+
+    function showToast(title, subtitle = '', icon = 'check-circle') {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto rounded-2xl glass-panel p-4 shadow-2xl flex items-start gap-3 transition-all duration-300';
+      el.style.borderColor = 'var(--border-strong)';
+      el.innerHTML = `
+        <div class="w-8 h-8 rounded-xl accent-gradient text-white flex items-center justify-center shrink-0">
+          <i data-lucide="${icon}" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm">${title}</div>
+          ${subtitle ? `<div class="text-xs text-sec mt-0.5">${subtitle}</div>` : ''}
+        </div>
+      `;
+      c.appendChild(el);
+      refreshIcons();
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-10px)'; setTimeout(() => el.remove(), 300); }, 3400);
+    }
+
+    // Ctrl+Shift+A shortcut for Admin Dashboard
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openAdminGate();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await ensurePinHash();
+      initPWA();
+
+      if (!sessionStorage.getItem('qb_visited')) {
+        appData.site.visits = (appData.site.visits || 0) + 1;
+        sessionStorage.setItem('qb_visited', '1');
+        saveData();
+      }
+
+      renderPublicSite();
+      initInteractiveEffects();
+      initGSAPMotion();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') openAdminGate();
+    });
+  </script>
+</body>
+</html>
